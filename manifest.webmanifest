@@ -1,0 +1,24 @@
+{
+  "name": "ScribbleSplatter",
+  "short_name": "ScribbleSplatter",
+  "description": "A pressure writing app for timed drafting sessions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121411",
+  "theme_color": "#121411",
+  "icons": [
+    {
+      "src": "assets/team-logo-mark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/scribblesplatter-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

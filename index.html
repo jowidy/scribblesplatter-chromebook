@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121411">
+  <title>ScribbleSplatter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/scribblesplatter.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="setup-screen" class="setup-screen screen is-active" aria-label="Session setup">
+      <div class="brand-panel">
+        <img class="brand-logo" src="assets/scribblesplatter-logo.png" alt="ScribbleSplatter">
+      </div>
+
+      <form id="setup-form" class="setup-card">
+        <label class="field">
+          <span>Wordcount</span>
+          <input id="word-goal" type="number" min="1" max="50000" step="1" value="500">
+        </label>
+
+        <fieldset class="field-group">
+          <legend>Session length</legend>
+          <div class="time-grid">
+            <label>
+              <input id="session-hours" type="number" min="0" max="24" step="1" value="0">
+              <span>hr</span>
+            </label>
+            <label>
+              <input id="session-minutes" type="number" min="0" max="59" step="1" value="20">
+              <span>min</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>Pressure</span>
+          <select id="pressure">
+            <option value="12">Slack (12 sec)</option>
+            <option value="8" selected>Tight (8 sec)</option>
+            <option value="5">Brutal (5 sec)</option>
+          </select>
+        </label>
+
+        <fieldset class="field-group stakes-group">
+          <legend>Stakes</legend>
+          <label><input type="radio" name="stakes" value="Scribble"> Scribble: Safe reminders.</label>
+          <label><input type="radio" name="stakes" value="Splatter" checked> Splatter: Deletes idle words.</label>
+        </fieldset>
+
+        <button class="primary-action" type="submit">Start writing</button>
+        <button id="view-stats" class="secondary-action" type="button">View Stats</button>
+      </form>
+    </section>
+
+    <section id="editor-screen" class="editor-screen screen" aria-label="Writing session">
+      <header class="session-bar">
+        <div class="metric">
+          <span>Words</span>
+          <strong id="words-readout">0/500</strong>
+        </div>
+        <div class="metric">
+          <span>Time</span>
+          <strong id="time-readout">20:00</strong>
+        </div>
+        <div class="metric">
+          <span>Pace</span>
+          <strong id="pace-readout">0 WPM</strong>
+        </div>
+        <div class="session-actions">
+          <button id="copy-draft" type="button">Copy</button>
+          <button id="save-draft" type="button">Save</button>
+          <button id="finish-session" type="button">Finish</button>
+          <button id="new-session" type="button">New</button>
+        </div>
+      </header>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="word-progress" class="progress-fill"></div>
+      </div>
+
+      <div class="editor-body">
+        <section class="draft-pane">
+          <div id="pressure-light" class="pressure-light"></div>
+          <textarea id="draft" spellcheck="true" autocomplete="off"></textarea>
+        </section>
+
+        <aside id="stats-pane" class="stats-pane" aria-label="Session statistics">
+          <div class="stats-scroll">
+            <h2>Session Stats</h2>
+            <canvas id="session-chart" height="260"></canvas>
+            <div id="session-stats" class="stat-list"></div>
+
+            <h2>Historical Stats</h2>
+            <canvas id="history-chart" height="240"></canvas>
+            <div id="historical-stats" class="stat-list"></div>
+
+            <h2>Record Summary</h2>
+            <div id="record-summary" class="record-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="history-screen" class="history-screen screen" aria-label="Historical statistics">
+      <nav class="history-nav">
+        <button id="history-back" type="button">BACK</button>
+        <button id="clear-history" type="button">Clear History</button>
+      </nav>
+      <div class="history-scroll">
+        <h1>Historical Stats</h1>
+        <canvas id="home-history-chart" height="280"></canvas>
+        <div id="home-historical-stats" class="stat-list"></div>
+
+        <h1>Record Summary</h1>
+        <div id="home-record-summary" class="record-list editable"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
