@@ -57,34 +57,36 @@
     </section>
 
     <section id="editor-screen" class="editor-screen screen" aria-label="Writing session">
-      <header class="session-bar">
-        <div class="metric">
-          <span>Words</span>
-          <strong id="words-readout">0/500</strong>
-        </div>
-        <div class="metric">
-          <span>Time</span>
-          <strong id="time-readout">20:00</strong>
-        </div>
-        <div class="metric">
-          <span>Pace</span>
-          <strong id="pace-readout">0 WPM</strong>
-        </div>
-        <div class="session-actions">
-          <button id="copy-draft" type="button">Copy</button>
-          <button id="save-draft" type="button">Save</button>
-          <button id="finish-session" type="button">Finish</button>
-          <button id="new-session" type="button">New</button>
-        </div>
-      </header>
+      <div class="session-head">
+        <header class="session-bar">
+          <div class="metric">
+            <span>Words</span>
+            <strong id="words-readout">0/500</strong>
+          </div>
+          <div class="metric">
+            <span>Time</span>
+            <strong id="time-readout">20:00</strong>
+          </div>
+          <div class="metric">
+            <span>Pace</span>
+            <strong id="pace-readout">0 WPM</strong>
+          </div>
+          <div class="session-actions">
+            <button id="copy-draft" type="button">Copy</button>
+            <button id="save-draft" type="button">Save</button>
+            <button id="finish-session" type="button">Finish</button>
+            <button id="new-session" type="button">New</button>
+          </div>
+        </header>
 
-      <div class="progress-track" aria-hidden="true">
-        <div id="word-progress" class="progress-fill"></div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="word-progress" class="progress-fill"></div>
+        </div>
+        <div id="pressure-light" class="pressure-light" aria-hidden="true"></div>
       </div>
 
       <div class="editor-body">
         <section class="draft-pane">
-          <div id="pressure-light" class="pressure-light"></div>
           <textarea id="draft" spellcheck="true" autocomplete="off"></textarea>
         </section>
 

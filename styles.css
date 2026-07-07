@@ -48,7 +48,7 @@ button {
 }
 
 .app-shell {
-  min-height: 100%;
+  min-height: 100dvh;
   background: var(--black);
 }
 
@@ -113,7 +113,7 @@ button {
   text-transform: uppercase;
 }
 
-input,
+input:not([type="radio"]),
 select {
   width: 100%;
   min-height: 39px;
@@ -121,6 +121,10 @@ select {
   background: #fffdf8;
   color: #000;
   padding: 5px 8px;
+}
+
+input[type="radio"] {
+  accent-color: #0d6fb8;
 }
 
 .time-grid {
@@ -148,6 +152,9 @@ select {
 
 .stakes-group label {
   color: #111;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 1.05rem;
 }
 
@@ -173,13 +180,20 @@ select {
 }
 
 .editor-screen {
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--black);
 }
 
 .editor-screen.is-active {
   display: flex;
   flex-direction: column;
+}
+
+.session-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--black);
 }
 
 .session-bar {
@@ -196,6 +210,7 @@ select {
 }
 
 .metric {
+  min-width: 0;
   min-height: 116px;
   padding: 22px;
   display: grid;
@@ -207,6 +222,9 @@ select {
   color: #000;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .session-actions {
@@ -254,7 +272,7 @@ select {
 
 textarea {
   width: 100%;
-  height: calc(100% - 8px);
+  height: 100%;
   min-height: 420px;
   resize: none;
   border: 0;
@@ -347,7 +365,7 @@ canvas {
 }
 
 .history-screen {
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--stats);
   color: var(--stats-text);
 }
@@ -404,7 +422,7 @@ canvas {
   }
 
   .brand-panel {
-    min-height: 320px;
+    min-height: 260px;
   }
 
   .session-bar {
@@ -432,6 +450,15 @@ canvas {
 
   .setup-card {
     padding: 22px;
+    gap: 20px;
+  }
+
+  .brand-panel {
+    min-height: 230px;
+  }
+
+  .primary-action {
+    min-height: 64px;
   }
 
   .time-grid {
@@ -440,21 +467,46 @@ canvas {
   }
 
   .session-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
   }
 
   .metric {
-    min-height: 84px;
+    min-height: 74px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .metric > span {
+    font-size: 0.68rem;
+  }
+
+  .metric strong {
+    font-size: clamp(1.25rem, 8vw, 1.85rem);
   }
 
   .session-actions {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 10px 0;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(64px, 1fr));
+    gap: 8px;
+    padding: 6px 0 0;
+  }
+
+  .session-actions button {
+    min-height: 46px;
+    font-size: 0.9rem;
   }
 
   textarea {
-    padding: 28px 22px;
+    min-height: 56dvh;
+    padding: 26px 20px;
     font-size: 1.25rem;
+  }
+
+  .stats-scroll,
+  .history-scroll {
+    padding: 18px 14px;
   }
 
   .history-nav {
@@ -464,5 +516,56 @@ canvas {
 
   .history-nav button:last-child {
     grid-column: 2;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .session-bar {
+    grid-template-columns: repeat(3, minmax(72px, 1fr)) minmax(216px, 0.9fr);
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .metric {
+    min-height: 42px;
+    padding: 5px 8px;
+    gap: 3px;
+  }
+
+  .metric > span {
+    font-size: 0.58rem;
+  }
+
+  .metric strong {
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+  }
+
+  .session-actions {
+    grid-column: auto;
+    grid-template-columns: repeat(4, minmax(46px, 1fr));
+    gap: 4px;
+    padding: 0;
+  }
+
+  .session-actions button {
+    min-height: 42px;
+    padding: 0 4px;
+    font-size: 0.72rem;
+  }
+
+  .progress-track,
+  .pressure-light {
+    height: 7px;
+  }
+
+  .editor-body {
+    min-height: calc(100dvh - 62px);
+  }
+
+  textarea {
+    min-height: calc(100dvh - 62px);
+    padding: 18px 20px;
+    font-size: 1.15rem;
+    line-height: 1.45;
   }
 }
